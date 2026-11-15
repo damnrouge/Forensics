@@ -59,6 +59,7 @@ disable-model-invocation: true
 - [ ] A relevant prompt gets a focused answer.
 - [ ] An unrelated prompt does not get forced into this skill's format.
 - [ ] Explicit invocation works when `user-invocable` is enabled.
+- [ ] A question missing from the reference gets an honest, appropriately cautious response.
 
 ## Lesson Index
 
@@ -69,6 +70,7 @@ disable-model-invocation: true
 | [Lesson 3 — Handle References](./Lessons/Level-1-Lesson-03-Reference-Handling.md) | Correct relative paths, source limitations, and honest fallback behavior. |
 | [Lesson 4 — Write a Good Description](./Lessons/Level-1-Lesson-04-Writing-a-Good-Description.md) | Discovery descriptions should be specific, keyword-rich, and scoped. |
 | [Lesson 5 — Organize Skill Content](./Lessons/Level-1-Lesson-05-Organizing-Skill-Content.md) | Keep core guidance in `SKILL.md`; split out supporting files only when useful. |
+| [Lesson 6 — Final Audit](./Lessons/Level-1-Lesson-06-Final-Audit.md) | Validate structure, links, and behavior with relevant, unrelated, and uncovered prompts. |
 
 ## Current Windows Forensics Skill
 
