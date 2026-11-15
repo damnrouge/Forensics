@@ -1,9 +1,11 @@
 ---
 name: windows-forensics
-description: "Explain, compare, and help interpret Windows forensic artifacts and activity evidence, including Prefetch, Registry artifacts, event logs, Amcache, Jump Lists, and file-system traces. Use when researching Windows forensics, artifact meaning, evidence limitations, or corroborating sources."
+description: "Explain and interpret Windows digital-forensics artifacts and investigation evidence, including Prefetch, Registry artifacts, event logs, Amcache, Jump Lists, and file-system traces. Use only for Windows-forensics questions about artifact meaning, evidence limitations, or corroboration."
 ---
 
 # Windows Forensics
+
+This skill is specifically for Windows digital forensics. If explicitly invoked for an unrelated topic (such as CSS styling or general Linux commands), briefly explain that scope and ask for a Windows-forensics question instead. Do not answer the unrelated topic or force forensic headings onto it.
 
 Help the user understand Windows forensic artifacts. When the workspace's [Windows artifact notes](../../../Windows_Forensic_Artifacts.md) are available, consult the relevant section as a starting reference.
 

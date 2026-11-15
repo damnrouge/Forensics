@@ -11,6 +11,7 @@ Short, cumulative reference for the Windows Forensics skill-building lessons. Th
 3. **Description:** Summarize the skill's action, topic, recognizable user keywords, and when to use it. It helps discovery; it does not guarantee automatic invocation.
 4. **Instructions:** Put actionable behavior in the Markdown body. Use supporting references only when they add value, and link them with correct relative paths.
 5. **Organization:** Keep core workflow instructions in `SKILL.md`. Add linked supporting files only for substantial optional detail; extra files create maintenance and navigation costs.
+6. **Scope:** State what the skill covers and how it should handle unrelated requests. Test scope when explicitly invoking the skill; automatic invocation is probabilistic.
 
 ## Building and Improving a Skill
 
@@ -58,6 +59,7 @@ disable-model-invocation: true
 - [ ] Reference links resolve and missing-source behavior is clear.
 - [ ] A relevant prompt gets a focused answer.
 - [ ] An unrelated prompt does not get forced into this skill's format.
+- [ ] When explicitly invoked for an unrelated prompt, the skill stays within its stated domain.
 - [ ] Explicit invocation works when `user-invocable` is enabled.
 - [ ] A question missing from the reference gets an honest, appropriately cautious response.
 
@@ -70,7 +72,7 @@ disable-model-invocation: true
 | [Lesson 3 — Handle References](./Lessons/Level-1-Lesson-03-Reference-Handling.md) | Correct relative paths, source limitations, and honest fallback behavior. |
 | [Lesson 4 — Write a Good Description](./Lessons/Level-1-Lesson-04-Writing-a-Good-Description.md) | Discovery descriptions should be specific, keyword-rich, and scoped. |
 | [Lesson 5 — Organize Skill Content](./Lessons/Level-1-Lesson-05-Organizing-Skill-Content.md) | Keep core guidance in `SKILL.md`; split out supporting files only when useful. |
-| [Lesson 6 — Final Audit](./Lessons/Level-1-Lesson-06-Final-Audit.md) | Validate structure, links, and behavior with relevant, unrelated, and uncovered prompts. |
+| [Lesson 6 — Final Audit](./Lessons/Level-1-Lesson-06-Final-Audit.md) | Validate structure, links, domain scope, and behavior with relevant and unrelated prompts. |
 
 ## Current Windows Forensics Skill
 

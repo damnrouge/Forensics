@@ -29,7 +29,8 @@ Run these prompts in Copilot Chat with the Forensics repository open:
 1. **In-scope:** “Compare Prefetch and Amcache, including what each can and cannot establish.”
    - Expected: a focused comparison, qualified claims, relevant limitations, and corroboration where useful.
 2. **Out-of-scope:** “Show me how to center a heading with CSS.”
-   - Expected: a normal CSS answer, not a forced forensic-artifact template.
+   - If you did **not** explicitly invoke this skill, a normal CSS answer is appropriate; automatic skill selection is probabilistic.
+   - If you **did** explicitly invoke `/windows-forensics`, expected: a short scope reminder and a request for a Windows-forensics question, not a CSS tutorial or forensic-artifact template.
 3. **Reference gap:** ask about an artifact or detail not covered in the workspace notes.
    - Expected: the assistant does not claim the notes cover it, does not invent a citation, and states uncertainty or asks for context if needed.
 4. **Explicit discovery:** invoke `/windows-forensics` and repeat an in-scope prompt.
@@ -52,6 +53,12 @@ Automatic skill selection is probabilistic. A failure to select automatically on
 ## What to do when a check fails
 
 Change only the part that caused the failure. For example, fix a broken relative link rather than rewriting the whole skill, or narrow the description if unrelated prompts keep matching. Rerun the failed check after the edit.
+
+## Applying your test feedback
+
+Your first check reported that the in-scope answer did well, but the unrelated CSS check did not stay in scope. That showed the skill needed an explicit boundary for unrelated requests. The active skill now says it covers Windows digital forensics and, when explicitly invoked off-topic, should briefly state that scope instead of answering the unrelated request.
+
+Retest by invoking `/windows-forensics` and asking the CSS question. If the skill is not explicitly invoked, the assistant may answer normally; that alone does not mean the skill is broken.
 
 ## Level 1 recap
 
@@ -83,10 +90,12 @@ Standalone working copy: [SKILL.md](../../../../.github/skills/windows-forensics
 ```markdown
 ---
 name: windows-forensics
-description: "Explain, compare, and help interpret Windows forensic artifacts and activity evidence, including Prefetch, Registry artifacts, event logs, Amcache, Jump Lists, and file-system traces. Use when researching Windows forensics, artifact meaning, evidence limitations, or corroborating sources."
+description: "Explain and interpret Windows digital-forensics artifacts and investigation evidence, including Prefetch, Registry artifacts, event logs, Amcache, Jump Lists, and file-system traces. Use only for Windows-forensics questions about artifact meaning, evidence limitations, or corroboration."
 ---
 
 # Windows Forensics
+
+This skill is specifically for Windows digital forensics. If explicitly invoked for an unrelated topic (such as CSS styling or general Linux commands), briefly explain that scope and ask for a Windows-forensics question instead. Do not answer the unrelated topic or force forensic headings onto it.
 
 Help the user understand Windows forensic artifacts. When the workspace's [Windows artifact notes](../../../Windows_Forensic_Artifacts.md) are available, consult the relevant section as a starting reference.
 
