@@ -1,39 +1,53 @@
-Here is the text from slide 10, "What the SOC should look for," in markdown:
+Comment:
 
-```markdown
-# What the SOC should look for
+1) Technique Introduction & Basics
 
-**Detection opportunities**
+We are simulating abuse of Windows Provisioning Packages (.ppkg) as a code-execution and persistence technique.
 
-## 01 File creation
-Admins create mandatory profiles on purpose, so a new NTUSER.MAN in a user's folder points to tampering.
+What it is:
 
-**SOC monitors:** File-creation events for NTUSER.MAN in %USERPROFILE%, excluding managed deployments.
+A .ppkg file is a legitimate, Microsoft-documented package used by IT admins to configure Windows devices (settings, apps, certificates, etc.).
 
-## 02 DLL load
-Few ordinary apps edit offline hives, so offreg.dll loading in one is a sign of hive manipulation.
+Packages are built with Windows Imaging and Configuration Designer (ICD.exe) from the Windows ADK.
 
-**SOC monitors:** Image-load events for offreg.dll, with the loading process and its parent.
+When applied, the provisioning engine (provtool.exe) processes the package. If the package includes an Application setting, it will execute the specified command or binary — this is the abuse path.
 
-## 03 Profile anomaly
-A user's settings reset every logon when a rogue profile file is loaded in place of the real one.
+Why it matters:
 
-**SOC monitors:** Helpdesk tickets and profile-load logs showing repeated resets for one user.
+No exploit or custom malware binary is required. The technique “lives off the land” using a trusted Windows feature.
 
-## 04 Hive file writes
-Only the profile service and the user's session should write these hives, so any other writer is suspicious.
+Requires local admin and user interaction (UAC + “Yes, add it” consent), but once applied, it can run arbitrary code.
 
-**SOC monitors:** File-write events on NTUSER.DAT and NTUSER.MAN from unexpected processes.
+Leaves artifacts in event logs, process creation logs, the file system (C:\ProgramData\Microsoft\Provisioning), and the registry (HKLM\SOFTWARE\Microsoft\Provisioning\Results).
 
-## 05 Post-logon execution
-A program that starts right after a profile loads can be the persistence entry running from the hive.
+2) What We Are Trying to Prove
 
-**SOC monitors:** Process creation in the first minutes after logon, especially from user-writable paths.
+In simple words:
 
-## 06 Baseline and hunt
-Legitimate NTUSER.MAN files are known in advance, so an unlisted one is a clear signal.
+Can an attacker use this built-in Windows feature to run their code on our machine — and would we actually notice?
 
-**SOC monitors:** Scheduled hunts across endpoints that compare NTUSER.MAN files to the asset baseline.
+Specifically, this simulation validates three things:
 
-**Takeaway:** Detect the file and the logon, not only registry writes.
-```
+Feasibility — Can a .ppkg be built and applied in our environment to execute a payload? (Yes/No, and under what conditions.)
+
+Detection coverage — Do our logs capture the key evidence?
+
+Provisioning-Diagnostics Event ID 20 (package applied)
+
+Process creation showing provtool.exe spawning the payload
+
+File system artifacts in the provisioning folder
+
+Registry artifacts under ...\Provisioning\Results
+
+Response readiness — If the logs exist, would our detection rules fire, and could an analyst recognize and investigate the activity?
+
+Success criteria:
+
+Payload executes and logs are captured and detection fires → coverage confirmed.
+
+Payload executes but no detection → logging works, detection gap to fix.
+
+Payload executes but no logs → blind spot; enable logging first.
+
+Bottom line: We are not testing whether the front door is locked — we are testing whether the security camera is recording and whether anyone is watching the footage.
